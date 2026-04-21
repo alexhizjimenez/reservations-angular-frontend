@@ -1,0 +1,133 @@
+<mat-sidenav-container class="sidenav-container">
+
+  <!-- Sidenav -->
+  <mat-sidenav #sidenav [mode]="sidenavMode()" [opened]="sidenavOpened()" (closedStart)="sidenavOpened.set(false)"
+    class="sidenav">
+
+    <!-- Brand -->
+    <div class="sidenav-brand">
+      <mat-icon class="brand-icon">calendar_month</mat-icon>
+      <span class="brand-text">Reservations</span>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <!-- User profile section -->
+    <div class="user-section">
+      <div class="user-avatar">
+        <mat-icon class="avatar-icon">account_circle</mat-icon>
+      </div>
+      <div class="user-info">
+        <span class="user-name">Administrador</span>
+        <span class="user-role">Admin</span>
+      </div>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <!-- Navigation -->
+    <mat-nav-list class="nav-list">
+
+      <div class="nav-section-label">PRINCIPAL</div>
+      <a mat-list-item routerLink="reservations" routerLinkActive="active-link" class="nav-item"
+        (click)="closeSidenavOnMobile()">
+        <mat-icon matListItemIcon>event_available</mat-icon>
+        <span matListItemTitle>Reservaciones</span>
+      </a>
+
+      <a mat-list-item routerLink="customers" routerLinkActive="active-link" class="nav-item"
+        (click)="closeSidenavOnMobile()">
+        <mat-icon matListItemIcon>people</mat-icon>
+        <span matListItemTitle>Clientes</span>
+      </a>
+
+      <div class="nav-section-label">GESTIÓN</div>
+
+      <a mat-list-item routerLink="rooms" routerLinkActive="active-link" class="nav-item"
+        (click)="closeSidenavOnMobile()">
+        <mat-icon matListItemIcon>meeting_room</mat-icon>
+        <span matListItemTitle>Habitaciones</span>
+      </a>
+
+      <a mat-list-item routerLink="reports" routerLinkActive="active-link" class="nav-item"
+        (click)="closeSidenavOnMobile()">
+        <mat-icon matListItemIcon>assessment</mat-icon>
+        <span matListItemTitle>Reportes</span>
+      </a>
+
+
+    </mat-nav-list>
+
+    <!-- Logout button at bottom -->
+    <div class="sidenav-footer">
+      <mat-divider></mat-divider>
+      <a mat-list-item class="nav-item logout-item" (click)="logout()">
+        <mat-icon matListItemIcon>logout</mat-icon>
+        <span matListItemTitle>Cerrar Sesión</span>
+      </a>
+    </div>
+
+  </mat-sidenav>
+
+  <!-- Main content -->
+  <mat-sidenav-content class="main-content">
+
+    <!-- Toolbar -->
+    <mat-toolbar class="toolbar">
+      <button mat-icon-button (click)="toggleSidenav()" class="menu-button" aria-label="Toggle menu">
+        <mat-icon>menu</mat-icon>
+      </button>
+
+      <span class="toolbar-title">{{ pageTitle() }}</span>
+
+      <span class="toolbar-spacer"></span>
+
+      <!-- Right side toolbar actions -->
+      <button mat-icon-button [matMenuTriggerFor]="notificationsMenu" aria-label="Notifications">
+        <mat-icon [matBadge]="3" matBadgeColor="warn" matBadgeSize="small">notifications</mat-icon>
+      </button>
+
+      <mat-menu #notificationsMenu="matMenu" class="notifications-menu">
+        <div class="notifications-header">
+          <span>Notificaciones</span>
+        </div>
+        <button mat-menu-item>
+          <mat-icon>event</mat-icon>
+          <span>Nueva reservación creada</span>
+        </button>
+        <button mat-menu-item>
+          <mat-icon>person_add</mat-icon>
+          <span>Nuevo cliente registrado</span>
+        </button>
+        <button mat-menu-item>
+          <mat-icon>warning</mat-icon>
+          <span>Reservación próxima a vencer</span>
+        </button>
+      </mat-menu>
+
+      <button mat-icon-button [matMenuTriggerFor]="userMenu" aria-label="User menu">
+        <mat-icon>account_circle</mat-icon>
+      </button>
+
+      <mat-menu #userMenu="matMenu">
+        <button mat-menu-item>
+          <mat-icon>person</mat-icon>
+          <span>Mi Perfil</span>
+        </button>
+        <mat-divider></mat-divider>
+        <button mat-menu-item (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          <span>Cerrar Sesión</span>
+        </button>
+      </mat-menu>
+
+    </mat-toolbar>
+
+    <!-- Page content -->
+    <div class="page-content">
+      <router-outlet></router-outlet>
+    </div>
+
+  </mat-sidenav-content>
+
+</mat-sidenav-container>

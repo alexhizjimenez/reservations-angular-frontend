@@ -1,0 +1,71 @@
+<div>
+    <h2 mat-dialog-title>Clientes</h2>
+</div>
+
+<mat-dialog-content class="dialog-content">
+
+    <form [formGroup]="$form()" class="form-grid" (submit)="operate()">
+        <input type="hidden" formControlName="id">
+
+        <mat-form-field appearance="outline" class="col-6">
+            <mat-label>Nombre Completo</mat-label>
+            <input matInput formControlName="fullName">
+
+            @if ($f()['fullName'].touched && $f()['fullName'].invalid) {
+            <small class="invalid">
+                {{
+                $f()['fullName'].errors?.['required'] ? 'El nombre completo es requerido' : ''
+                }}
+            </small>
+            }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="col-6">
+            <mat-label>RFC</mat-label>
+            <input matInput formControlName="rfc">
+
+            @if ($f()['rfc'].touched && $f()['rfc'].invalid) {
+            <small class="invalid">
+                {{
+                $f()['rfc'].errors?.['required'] ? 'El RFC es requerido' : ''
+                }}
+            </small>
+            }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="col-6">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email">
+
+            @if ($f()['email'].touched && $f()['email'].invalid) {
+            <small class="invalid">
+                {{
+                $f()['email'].errors?.['required'] ? 'El email es requerido' :
+                $f()['email'].errors?.['email'] ? 'Formato de correo inválido' : ''
+                }}
+            </small>
+            }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="col-6">
+            <mat-label>Teléfono</mat-label>
+            <input matInput formControlName="phoneNumber">
+
+            @if ($f()['phoneNumber'].touched && $f()['phoneNumber'].invalid) {
+            <small class="invalid">
+                {{
+                $f()['phoneNumber'].errors?.['required'] ? 'El teléfono es requerido' : ''
+                }}
+            </small>
+            }
+        </mat-form-field>
+
+        <button mat-flat-button class="cancel-button" type="button" (click)="cancel()">
+            Cancelar
+        </button>
+        <button mat-flat-button class="save-button" type="submit" [disabled]="$form().invalid">
+            Guardar
+        </button>
+    </form>
+
+</mat-dialog-content>

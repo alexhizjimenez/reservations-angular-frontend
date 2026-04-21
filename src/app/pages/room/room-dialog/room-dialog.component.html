@@ -1,0 +1,115 @@
+<div>
+    <h2 mat-dialog-title>Habitación</h2>
+</div>
+
+<mat-dialog-content class="dialog-content">
+
+    <form [formGroup]="$form()" class="form-grid" (submit)="operate()">
+        <!-- id -->
+        <input type="hidden" formControlName="id">
+
+        <!-- Habitación -->
+        <mat-form-field appearance="outline" class="col-6">
+            <mat-label>Habitación</mat-label>
+            <input matInput formControlName="number">
+
+            @if ($f()['number'].touched && $f()['number'].invalid) {
+            <small class="invalid">
+                {{
+                $f()['number'].errors?.['required'] ? 'La habitación es obligatoria' :
+                $f()['number'].errors?.['pattern'] ? 'Solo números' :
+                $f()['number'].errors?.['maxlength'] ? 'Máximo 5 dígitos' :
+                ''
+                }}
+            </small>
+            }
+        </mat-form-field>
+
+        <!-- Tipo -->
+        <mat-form-field appearance="outline" class="col-6">
+            <mat-label>Tipo</mat-label>
+            <mat-select formControlName="type">
+                <mat-option value="DELUX">Delux</mat-option>
+                <mat-option value="PLATINUM">Platinum</mat-option>
+                <mat-option value="GOLD">Gold</mat-option>
+                <mat-option value="SILVER">Silver</mat-option>
+                <mat-option value="BRONZE">Bronze</mat-option>
+                <mat-option value="STANDARD">Standard</mat-option>
+            </mat-select>
+
+            @if ($f()['type'].touched && $f()['type'].invalid) {
+            <small class="invalid">El tipo es obligatorio</small>
+            }
+        </mat-form-field>
+
+        <!-- Precio -->
+        <mat-form-field appearance="outline" class="col-6">
+            <mat-label>Precio</mat-label>
+            <input matInput type="number" formControlName="price">
+
+            @if ($f()['price'].touched && $f()['price'].invalid) {
+            <small class="invalid">
+                {{
+                $f()['price'].errors?.['required'] ? 'El precio es obligatorio' :
+                $f()['price'].errors?.['min'] ? 'Debe ser mayor a 0' :
+                ''
+                }}
+            </small>
+            }
+        </mat-form-field>
+
+        <!-- Disponible -->
+        <mat-form-field appearance="outline" class="col-6">
+            <mat-label>Disponible</mat-label>
+            <mat-select formControlName="available">
+                <mat-option [value]="true">Disponible</mat-option>
+                <mat-option [value]="false">No disponible</mat-option>
+            </mat-select>
+
+            @if ($f()['available'].touched && $f()['available'].invalid) {
+            <small class="invalid">Selecciona una opción</small>
+            }
+        </mat-form-field>
+
+        <!-- Camas -->
+        <mat-form-field appearance="outline" class="col-6">
+            <mat-label>Camas</mat-label>
+            <input matInput type="number" formControlName="beds">
+
+            @if ($f()['beds'].touched && $f()['beds'].invalid) {
+            <small class="invalid">
+                {{
+                $f()['beds'].errors?.['required'] ? 'Campo obligatorio' :
+                $f()['beds'].errors?.['min'] ? 'Mínimo 1' :
+                $f()['beds'].errors?.['max'] ? 'Máximo 10' :
+                ''
+                }}
+            </small>
+            }
+        </mat-form-field>
+
+        <!-- Descripción -->
+        <mat-form-field appearance="outline" class="col-12">
+            <mat-label>Descripción</mat-label>
+            <textarea matInput formControlName="description"></textarea>
+
+            @if ($f()['description'].touched && $f()['description'].invalid) {
+            <small class="invalid">
+                {{
+                $f()['description'].errors?.['required'] ? 'La descripción es obligatoria' :
+                $f()['description'].errors?.['maxlength'] ? 'Máximo 200 caracteres' :
+                ''
+                }}
+            </small>
+            }
+        </mat-form-field>
+
+        <button mat-flat-button class="cancel-button" type="button" (click)="cancel()">
+            Cancelar
+        </button>
+        <button mat-flat-button class="save-button" type="submit" [disabled]="$form().invalid">
+            Guardar
+        </button>
+    </form>
+
+</mat-dialog-content>

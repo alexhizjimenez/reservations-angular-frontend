@@ -1,0 +1,8 @@
+<h2 mat-dialog-title>Eliminar cliente</h2>
+<mat-dialog-content>
+    ¿Está seguro de eliminar el cliente?
+</mat-dialog-content>
+<mat-dialog-actions>
+    <button matButton mat-dialog-close (click)="cancel()">No</button>
+    <button matButton mat-dialog-close cdkFocusInitial (click)="confirm()">Ok</button>
+</mat-dialog-actions>

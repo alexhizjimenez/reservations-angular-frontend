@@ -1,0 +1,9 @@
+<button mat-raised-button color="primary" (click)="downloadReport()">Descargar Reporte</button>
+
+<button mat-raised-button color="primary" (click)="viewReport()">Ver Reporte</button>
+<mat-divider></mat-divider>
+
+@if ($pdfSrc()) {
+<pdf-viewer [src]="$pdfSrc()" [render-text]="true" [original-size]="false" style="width: 800px; height: 800px;">
+</pdf-viewer>
+}

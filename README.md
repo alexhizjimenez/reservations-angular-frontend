@@ -1,59 +1,72 @@
-# Reservations
+# Hotel Management System - Frontend 🏨✨
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.4.
+Este proyecto es la interfaz de usuario desarrollada en **Angular** para la gestión de habitaciones y reservas de hotel. Ofrece una experiencia fluida y reactiva, permitiendo a los administradores gestionar el inventario y las reservas con validaciones en tiempo real conectandose con el backend hecho en Spring Boot.
 
-## Development server
+## 🚀 Tecnologías y Herramientas
 
-To start a local development server, run:
+* **Angular 21+**
+* **Angular Material**: Componentes UI profesionales (tablas, formularios, modales).
+* **RxJS**: Gestión de flujos de datos asíncronos y peticiones HTTP.
+* **TypeScript**: Tipado fuerte para un código más seguro y mantenible.
+* **JWT Decode**: Manejo de sesiones y tokens de seguridad.
 
-```bash
-ng serve
-```
+---
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## 🏗️ Estructura de Componentes
 
-## Code scaffolding
+El proyecto está organizado en dos módulos funcionales principales:
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### 1. RoomComponent (Gestión de Habitaciones)
+Este módulo se encarga del inventario del hotel.
+- **Visualización**: Tabla dinámica con número de habitación, tipo, precio y etiquetas de disponibilidad.
+- **Registro**: Formulario reactivo para dar de alta nuevas habitaciones.
+- **Acciones**: Botones de acción rápida para conmutar el estado de disponibilidad (Disponible/Ocupada).
 
-```bash
-ng generate component component-name
-```
+### 2. ReservationComponent (Gestión de Reservas)
+El núcleo operativo de la aplicación.
+- **Historial**: Listado detallado que vincula al cliente con la habitación y sus fechas.
+- **Formulario Inteligente**: 
+  - Selector desplegable (`mat-select`) que filtra automáticamente solo las habitaciones disponibles.
+  - Datepicker integrado para evitar errores de formato en fechas.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### 3. CustomerComponent (Gestión de Clientes)
+Este módulo se encarga del inventario del hotel.
+- **Visualización**: Tabla dinámica con número de habitación, tipo, precio y etiquetas de disponibilidad.
+- **Registro**: Formulario reactivo para dar de alta nuevas habitaciones.
+- **Acciones**: Botones de acción rápida para conmutar el estado de disponibilidad (Disponible/Ocupada).
 
-```bash
-ng generate --help
-```
+### 4. ReportComponent (Reportes)
+Este módulo se encarga del inventario del hotel.
+- **Visualización**: Tabla dinámica con número de habitación, tipo, precio y etiquetas de disponibilidad.
+- **Registro**: Formulario reactivo para dar de alta nuevas habitaciones.
+- **Acciones**: Botones de acción rápida para conmutar el estado de disponibilidad (Disponible/Ocupada).
 
-## Building
+### 5. LoginComponent (Inicio de Sesión)
+Este módulo se encarga del inventario del hotel.
+- **Visualización**: Tabla dinámica con número de habitación, tipo, precio y etiquetas de disponibilidad.
+- **Registro**: Formulario reactivo para dar de alta nuevas habitaciones.
+- **Acciones**: Botones de acción rápida para conmutar el estado de disponibilidad (Disponible/Ocupada).
+---
 
-To build the project run:
+## 🛡️ Validaciones e Integridad
 
-```bash
-ng build
-```
+Para asegurar la calidad de los datos antes de enviarlos al backend (Spring Boot), se han implementado:
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+* **Validación de Formularios**: Uso de `Validators.required` para evitar campos vacíos.
+* **Lógica de Fechas**: Validador personalizado que impide que el *Check-out* sea anterior al *Check-in*.
+* **Feedback de Usuario**: Notificaciones visuales (SnackBars o mensajes de alerta) cuando una habitación no está disponible o existe un conflicto de fechas reportado por la API.
 
-## Running unit tests
+---
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## 🔧 Configuración e Instalación
 
-```bash
-ng test
-```
+### Requisitos
+- **Node.js** (v16.x o superior)
+- **Angular CLI** installed (`npm install -g @angular/cli`)
 
-## Running end-to-end tests
+### Pasos para el despliegue local
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+1. **Clonar el repositorio**:
+   ```bash
+   git clone [https://github.com/alexhizjimenez/reservations-angular-frontend.git](https://github.com/alexhizjimenez/reservations-angular-frontend.git)
+   cd reservations-angular-frontend

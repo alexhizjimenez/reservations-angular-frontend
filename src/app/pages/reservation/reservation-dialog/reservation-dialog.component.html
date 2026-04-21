@@ -1,0 +1,71 @@
+<div>
+    <h2 mat-dialog-title>Reservación</h2>
+</div>
+
+<mat-dialog-content class="dialog-content">
+
+    <form [formGroup]="$form()" class="form-grid" (submit)="operate()">
+        <input type="hidden" formControlName="id">
+
+        <mat-form-field appearance="outline" class="col-6">
+            <mat-label>Habitación</mat-label>
+            <mat-select formControlName="room" [compareWith]="compareObjects">
+                @for (room of $rooms(); track room.id) {
+                <mat-option [value]="room">
+                    {{room.number}} - {{room.type}}
+                </mat-option>
+                }
+            </mat-select>
+
+            @if ($f()['room'].touched && $f()['room'].invalid) {
+            <small class="invalid">La habitación es obligatoria</small>
+            }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="col-6">
+            <mat-label>Cliente</mat-label>
+            <mat-select formControlName="customer" [compareWith]="compareObjects">
+                @for (customer of $customers(); track customer.id) {
+                <mat-option [value]="customer">
+                    {{customer.fullName}}
+                </mat-option>
+                }
+            </mat-select>
+
+            @if ($f()['customer'].touched && $f()['customer'].invalid) {
+            <small class="invalid">El cliente es obligatorio</small>
+            }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="col-6">
+            <mat-label>Fecha de Entrada</mat-label>
+            <input matInput [matDatepicker]="pickerIn" formControlName="checkInDate">
+            <mat-hint>DD/MM/YYYY</mat-hint>
+            <mat-datepicker-toggle matIconSuffix [for]="pickerIn"></mat-datepicker-toggle>
+            <mat-datepicker #pickerIn></mat-datepicker>
+
+            @if ($f()['checkInDate'].touched && $f()['checkInDate'].invalid) {
+            <small class="invalid">La fecha de entrada es obligatoria</small>
+            }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="col-6">
+            <mat-label>Fecha de Salida</mat-label>
+            <input matInput [matDatepicker]="pickerOut" formControlName="checkOutDate">
+            <mat-hint>DD/MM/YYYY</mat-hint>
+            <mat-datepicker-toggle matIconSuffix [for]="pickerOut"></mat-datepicker-toggle>
+            <mat-datepicker #pickerOut></mat-datepicker>
+
+            @if ($f()['checkOutDate'].touched && $f()['checkOutDate'].invalid) {
+            <small class="invalid">La fecha de salida es obligatoria</small>
+            }
+        </mat-form-field>
+        <button mat-flat-button class="cancel-button" type="button" (click)="cancel()">
+            Cancelar
+        </button>
+        <button mat-flat-button class="save-button" type="submit" [disabled]="$form().invalid">
+            Guardar
+        </button>
+    </form>
+
+</mat-dialog-content>

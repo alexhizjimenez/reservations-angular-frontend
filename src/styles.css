@@ -1,1 +1,94 @@
 /* You can add global styles to this file, and also import other style files */
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.cancel-button {
+  background-color: rgb(168, 15, 15) !important;
+  color: white !important;
+}
+
+.edit-button {
+  background-color: rgb(13, 22, 89) !important;
+  color: white !important;
+}
+
+.save-button {
+  background-color: rgb(13, 22, 89) !important;
+  color: white !important;
+}
+
+.cancel-button,
+.edit-button,
+.save-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  /* más moderno */
+}
+
+.actions-container {
+  display: flex;
+  justify-content: center;
+  /* o flex-end */
+  align-items: center;
+  gap: 12px;
+  /* 👈 separación PRO */
+}
+
+
+/* Contenedor del dialog */
+.dialog-content {
+  padding-top: 10px;
+  min-width: 500px;
+  /* 👈 evita que se vea comprimido */
+  max-width: 700px;
+  /* 👈 ancho ideal */
+}
+
+/* Grid tipo 12 columnas */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+}
+
+/* Columnas */
+.col-6 {
+  grid-column: span 6;
+}
+
+.col-12 {
+  grid-column: span 12;
+}
+
+/* Inputs ocupan todo su espacio */
+mat-form-field {
+  width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .dialog-content {
+    min-width: 100%;
+  }
+
+  .col-6 {
+    grid-column: span 12;
+  }
+}
+
+mat-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  /* 👈 separación elegante */
+}
